@@ -5,7 +5,7 @@ INSERT INTO comments (name, comment, timestamp) VALUES
 ('Serj T.', 'The maple bacon bars are the best. Shame they are seasonal :-(', '2026-11-16 09:42:10'),
 ('Daron', 'Super friendly staff, good coffee to go with their baked goods.', '2026-11-16 14:34:26'),
 ('John Dolmayan', 'Grabbed a dozen for the office, they loved them!', '2026-11-17 12:23:07'),
-('Elliot Smith', 'My favorite spot for coffee and a donut before work', '2026-11-19 15:16:37'),
+('Elliott Smith', 'My favorite spot for coffee and a donut before work', '2026-11-19 15:16:37'),
 ('Les C', 'Love the cozy modern look they have going on in the shop!', '2026-11-20 13:42:11'),
 ('Herb', 'Hands down best donuts I have had almost ever', '2026-11-20 17:22:20'),
 ('Larry LaLonde', 'Blueberry glaze... yum!', '2026-11-21 10:51:04'),

@@ -1,5 +1,6 @@
 CREATE DATABASE IF NOT EXISTS downtowndonuts;
 USE downtowndonuts;
+DROP TABLE IF EXISTS comments;
 CREATE TABLE IF NOT EXISTS comments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(32) NOT NULL,
