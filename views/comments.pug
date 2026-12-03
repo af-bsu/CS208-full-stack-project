@@ -3,13 +3,15 @@ extends layout
 block content
   p #[strong Leave us a comment!] We love seeing what our Downtown community has to say about our service, and love improving upon criticism even more. Of course, that may not outweigh our love for donuts!
   form(method='POST')
-    div(id='nameinput')
-      label(for='name') Full name:
-      input(type='text' id='name' name='name' maxlength='32' required)
-    div
-      label(for='comment') Comment
-      input(type='text' id='comment' name='comment' maxlength='255' required)
+    fieldset
+      legend Create a new comment
+      div 
+        label(for='name') Full name:
+        input(type='text' id='name' name='name' minlength='3' maxlength='32' size='32' placeholder='e.g. Amira Freeman' required)
+      div
+        label(for='comment') Comment
+        textarea(id='comment' name='comment' minlength='10' maxlength='255' placeholder='The staff were very friendly and fed me well!' required)
     input(type='submit')
-  p This is what some of our lovely customers have said so far:
+  hr
   div
     

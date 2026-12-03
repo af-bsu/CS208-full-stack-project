@@ -70,6 +70,15 @@ embed { /* Practically only used for the PDF on the menu page */
   width: 100%;
 }
 
+hr {
+  color: #F7C64A;
+}
+
+textarea {
+  width: 100%;
+}
+
+
 #deliveryparagraph {
   font-size: 1.25rem;
   text-align: center;
