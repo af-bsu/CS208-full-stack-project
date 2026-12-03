@@ -4,3 +4,4 @@ sudo apt install mariadb-server -y
 sudo service mariadb start
 sudo mysql_secure_installation
 sudo mysql -u root -p < ./setup_scripts/create_table.sql
+sudo mysql -u root -p < ./setup_scripts/create_sample_comments.sql

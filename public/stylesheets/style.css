@@ -3,7 +3,7 @@ body {
   background: #F7F7F7; /* Seasalt background as defined by style guide */
   padding: 0; /* Necessary zero-outs for formatting */
   margin: 0;
-  font: 14px Montserrat, Helvetica, Arial, sans-serif;
+  font: 16px Montserrat, Helvetica, Arial, sans-serif;
   justify-content: center;
 }
 
@@ -50,6 +50,7 @@ main {
   max-width: 800px;
   width: 100%;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 nav a {
@@ -74,10 +75,14 @@ hr {
   color: #F7C64A;
 }
 
-textarea {
-  width: 100%;
+fieldset {
+  width: auto;
 }
 
+textarea {
+  width: auto;
+  max-width: 100%;
+}
 
 #deliveryparagraph {
   font-size: 1.25rem;
