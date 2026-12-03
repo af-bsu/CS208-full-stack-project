@@ -1,6 +1,6 @@
 USE downtowndonuts;
 
-INSERT INTO comments (name, comment, timestamp) VALUES
+INSERT INTO comments (author, comment, timestamp) VALUES
 ('Shavo O', 'Best glazed donuts in town by far !', '2026-11-15 08:15:00'),
 ('Serj T.', 'The maple bacon bars are the best. Shame they are seasonal :-(', '2026-11-16 09:42:10'),
 ('Daron', 'Super friendly staff, good coffee to go with their baked goods.', '2026-11-16 14:34:26'),
