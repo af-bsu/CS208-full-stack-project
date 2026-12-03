@@ -21,12 +21,11 @@ header div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 500px;
+  max-width: 550px;
   width: 100%;
 }
 
 header img {
-  display: flex;
   max-height: 115px;
 }
 
@@ -57,4 +56,9 @@ a:visited {
 
 a:hover {
   font-weight: bold;
+}
+
+embed {
+  margin: 20px;
+  width: 100%;
 }
