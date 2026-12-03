@@ -2,7 +2,7 @@ extends layout
 
 block content
   p #[strong Leave us a comment!] We love seeing what our Downtown community has to say about our service, and love improving upon criticism even more. Of course, that may not outweigh our love for donuts!
-  form(action='/comments' method='POST')
+  form(action='/create' method='POST')
     fieldset
       legend Create a new comment
       .formgroup
@@ -13,5 +13,24 @@ block content
         textarea(id='comment' name='comment' minlength='10' maxlength='255' rows='4' placeholder='The staff were very friendly and fed me well!' required)
       input(type='submit' name='submit' value='Submit' id='submitbtn')
   hr
-  div
+  if comments && comments.length
+    each comment in comments
+      article(class='comment-box')
+        img(src='/images/pfp/placeholder.png' class='avatar' alt='Placeholder user avatar')
+        .comment-content
+          .comment-header
+            strong=comment.author
+            span(class='comment-time')=new Date(comment.timestamp).toLocaleString('en-US', {dateStyle: 'medium', timeStyle: 'short'})
+          p=comment.comment
+    .pagination
+      if hasPrev 
+        a(href=`/comments?page=${page - 1}` class='page-btn') ← Newer Comments
+      else
+        span
+      span(class='page-info') Page #{page}
+      if hasNext 
+        a(href=`/comments?page=${page + 1}` class='page-btn') → Older Comments
+  else
+    p No comments yet. Be the first to leave one!
+
     

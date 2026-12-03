@@ -33,13 +33,27 @@ router.get('/about', function(req, res, next){
 
 /* GET comments page. */
 router.get('/comments', function(req, res, next){
+  const limit = 5;
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const offset = (page - 1) * limit;
+  const sql = 'SELECT * FROM comments ORDER BY timestamp DESC, id DESC LIMIT ? OFFSET ?;';
   try {
-    req.db.query('SELECT * FROM comments;', (err, results) => {
+    req.db.query(sql, [limit + 1, offset], (err, results) => {
       if (err) {
         console.error('Error fetching comments:', err);
         return res.status(500).send('Error fetching comments');
       }
-      res.render('comments', { title: 'Downtown Donuts | Customer Comments', comments: results });
+
+      const hasNext = results.length > limit;
+      const comments = results.slice(0, limit);
+
+      res.render('comments', {
+        title: 'Downtown Donuts | Customer Comments',
+        comments,
+        page,
+        hasNext,
+        hasPrev: page > 1
+      });
     });
   } catch (error) {
     console.error('Error fetching items:', error);
@@ -48,38 +62,20 @@ router.get('/comments', function(req, res, next){
 });
 
 router.post('/create', function (req, res, next) {
-    const { name, comment } = req.body;
+    const { author, comment } = req.body;
     try {
-      req.db.query('INSERT INTO comments (name, comment) VALUES (?);', [name, comment], (err, results) => {
+      req.db.query('INSERT INTO comments (author, comment) VALUES (?, ?);', [author, comment], (err, results) => {
         if (err) {
-          console.error('Error adding todo:', err);
-          return res.status(500).send('Error adding todo');
+          console.error('Error adding comment:', err);
+          return res.status(500).send('Error adding comment');
         }
-        console.log('Todo added successfully:', results);
+        console.log('Comment added successfully:', results);
         // Redirect to the home page after adding
-        res.redirect('/');
+        res.redirect('/comments');
       });
     } catch (error) {
-      console.error('Error adding todo:', error);
-      res.status(500).send('Error adding todo');
-    }
-});
-
-router.post('/delete', function (req, res, next) {
-    const { id } = req.body;
-    try {
-      req.db.query('DELETE FROM comments WHERE id = ?;', [id], (err, results) => {
-        if (err) {
-          console.error('Error deleting todo:', err);
-          return res.status(500).send('Error deleting todo');
-        }
-        console.log('Todo deleted successfully:', results);
-        // Redirect to the home page after deletion
-        res.redirect('/');
-    });
-    }catch (error) {
-        console.error('Error deleting todo:', error);
-        res.status(500).send('Error deleting todo:');
+      console.error('Error adding comment:', error);
+      res.status(500).send('Error adding comment');
     }
 });
 

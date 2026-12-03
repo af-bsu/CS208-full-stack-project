@@ -9,8 +9,8 @@
             "server": "localhost",
             "port": 3306,
             "driver": "MariaDB",
-            "name": "208",
-            "database": "cs208demo",
+            "name": "Downtown Donuts",
+            "database": "downtowndonuts",
             "username": "root",
             "password": "12345",
             "connectionTimeout": 10

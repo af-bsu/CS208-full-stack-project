@@ -1,17 +1,12 @@
 const express = require('express');
 const path = require('path');
 const { dbMiddleware} = require('./bin/db');
-
-
 const indexRouter = require('./routes/index');
-//add more handlers here
-
 const app = express();
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
-
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -22,7 +17,9 @@ app.use('/', indexRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
-  next(createError(404));
+  const err = new Error('Not Found');
+  err.status = 404;
+  next(err);
 });
 
 // error handler
