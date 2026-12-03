@@ -1,7 +1,13 @@
+:root {
+  --dark-green: #10291D;/* Dark green background as defined by style guide */
+  --saffron: #F7C64A; /* Saffron color as defined by style guide */
+  --seasalt: #F7F7F7; /* Seasalt background as defined by style guide */
+}
+
 body {
   height: 100vh;
-  background: #F7F7F7; /* Seasalt background as defined by style guide */
-  padding: 0; /* Necessary zero-outs for formatting */
+  background: var(--seasalt); 
+  padding: 0;
   margin: 0;
   font: 16px Montserrat, Helvetica, Arial, sans-serif;
   justify-content: center;
@@ -11,8 +17,8 @@ header {
   display: flex;
   padding: 10px;
   max-height: 150px;
-  background: #10291D; /* Dark green background as defined by style guide */
-  color: #F7C64A; /* Saffron color as defined by style guide */
+  background: var(--dark-green); 
+  color: var(--saffron); 
   vertical-align: baseline;
   justify-content: center;
 }
@@ -72,15 +78,73 @@ embed { /* Practically only used for the PDF on the menu page */
 }
 
 hr {
-  color: #F7C64A;
+  color: var(--saffron);
+}
+
+form {
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+form fieldset {
+  border: 2px solid var(--dark-green);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 fieldset {
   width: auto;
 }
 
+fieldset legend {
+  font-weight: bold;
+  color: var(--dark-green);
+  padding: 0 0.5rem;
+}
+
 textarea {
   width: 100%;
+}
+
+.formgroup {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0.4rem;
+}
+
+.formgroup label {
+  font-weight: 600;
+}
+
+.formgroup input,
+.formgroup textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+#submitbtn {
+  align-self: flex-start;
+  background-color: var(--dark-green);
+  color: var(--saffron);
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#submitbtn:hover {
+  opacity: 0.9;
 }
 
 #deliveryparagraph {

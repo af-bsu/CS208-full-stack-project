@@ -2,16 +2,16 @@ extends layout
 
 block content
   p #[strong Leave us a comment!] We love seeing what our Downtown community has to say about our service, and love improving upon criticism even more. Of course, that may not outweigh our love for donuts!
-  form(method='POST')
+  form(action='/comments' method='POST')
     fieldset
       legend Create a new comment
-      div 
-        label(for='name') Full name:
-        input(type='text' id='name' name='name' minlength='3' maxlength='32' size='32' placeholder='e.g. Amira Freeman' required)
-      div
-        label(for='comment') Comment
-        textarea(id='comment' name='comment' minlength='10' maxlength='255' placeholder='The staff were very friendly and fed me well!' required)
-    input(type='submit')
+      .formgroup
+        label(for='author') Full name:
+        input(type='text' id='author' name='author' minlength='3' maxlength='32' size='32' placeholder='e.g. Amira Freeman' required)
+      .formgroup
+        label(for='comment') Comment:
+        textarea(id='comment' name='comment' minlength='10' maxlength='255' rows='4' placeholder='The staff were very friendly and fed me well!' required)
+      input(type='submit' name='submit' value='Submit' id='submitbtn')
   hr
   div
     
