@@ -4,6 +4,16 @@ var router = express.Router();
 /* GET home page. */
 router.get('/', function(req, res, next){
   try {
+    res.render('index', { title: 'Downtown Donuts' });
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
+  }
+});
+
+/* GET comments page. */
+router.get('/comments', function(req, res, next){
+  try {
     req.db.query('SELECT * FROM comments;', (err, results) => {
       if (err) {
         console.error('Error fetching comments:', err);
@@ -18,9 +28,9 @@ router.get('/', function(req, res, next){
 });
 
 router.post('/create', function (req, res, next) {
-    const { task } = req.body;
+    const { name, comment } = req.body;
     try {
-      req.db.query('INSERT INTO comments (task) VALUES (?);', [task], (err, results) => {
+      req.db.query('INSERT INTO comments (name, comment) VALUES (?);', [name, comment], (err, results) => {
         if (err) {
           console.error('Error adding todo:', err);
           return res.status(500).send('Error adding todo');
