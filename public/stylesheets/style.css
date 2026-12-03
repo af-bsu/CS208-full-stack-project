@@ -74,3 +74,18 @@ embed { /* Practically only used for the PDF on the menu page */
   font-size: 1.25rem;
   text-align: center;
 }
+
+#nameinput {
+  justify-content: center;
+}
+
+#errorheader {
+  margin-top: 2em;
+  font-size: 2rem;
+  text-align: center;
+}
+
+#errormessage {
+  font-size: 1.5rem;
+  text-align: center;
+}

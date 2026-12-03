@@ -1,6 +1,5 @@
 extends layout
 
 block content
-  h1= message
-  h2= error.status
-  pre #{error.stack}
+  h1(id='errorheader') Woah!
+  p(id='errormessage') Looks like we ran into a major issue on our end. Please try requesting this resource later to see if we're working then!
