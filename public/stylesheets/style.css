@@ -52,21 +52,25 @@ main {
   margin: 0 auto;
 }
 
-a {
+nav a {
   color: inherit;
   text-decoration: none;
 }
 
-a:visited {
+nav a:visited {
   color: inherit;
 }
 
-a:hover {
+nav a:hover {
   font-weight: bold;
 }
 
 embed { /* Practically only used for the PDF on the menu page */
-  margin-top: 25px;
-  min-height: 1040px;
+  min-height: 1030px;
   width: 100%;
+}
+
+#deliveryparagraph {
+  font-size: 1.25rem;
+  text-align: center;
 }
