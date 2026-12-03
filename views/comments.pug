@@ -23,13 +23,13 @@ block content
             span(class='comment-time')=new Date(comment.timestamp).toLocaleString('en-US', {dateStyle: 'medium', timeStyle: 'short'})
           p=comment.comment
     .pagination
-      if hasPrev 
-        a(href=`/comments?page=${page - 1}` class='page-btn') ← Newer Comments
-      else
-        span
+      .prev-slot
+        if page > 1
+          a(href=`/comments?page=${page - 1}` class='page-btn') ← Newer Comments
       span(class='page-info') Page #{page}
-      if hasNext 
-        a(href=`/comments?page=${page + 1}` class='page-btn') → Older Comments
+      .next-slot
+        if hasNext 
+          a(href=`/comments?page=${page + 1}` class='page-btn') → Older Comments
   else
     p No comments yet. Be the first to leave one!
 

@@ -51,8 +51,7 @@ router.get('/comments', function(req, res, next){
         title: 'Downtown Donuts | Customer Comments',
         comments,
         page,
-        hasNext,
-        hasPrev: page > 1
+        hasNext
       });
     });
   } catch (error) {
