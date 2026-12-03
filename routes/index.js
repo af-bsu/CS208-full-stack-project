@@ -11,6 +11,26 @@ router.get('/', function(req, res, next){
   }
 });
 
+/* GET home page. */
+router.get('/menu', function(req, res, next){
+  try {
+    res.render('menu', { title: 'Downtown Donuts | Menu' });
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
+  }
+});
+
+/* GET home page. */
+router.get('/about', function(req, res, next){
+  try {
+    res.render('about', { title: 'Downtown Donuts | About Us' });
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
+  }
+});
+
 /* GET comments page. */
 router.get('/comments', function(req, res, next){
   try {
@@ -19,7 +39,7 @@ router.get('/comments', function(req, res, next){
         console.error('Error fetching comments:', err);
         return res.status(500).send('Error fetching comments');
       }
-      res.render('index', { title: 'My Simple TODO', comments: results });
+      res.render('comments', { title: 'Downtown Donuts | Customer Comments', comments: results });
     });
   } catch (error) {
     console.error('Error fetching items:', error);

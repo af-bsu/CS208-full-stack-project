@@ -1,34 +1,61 @@
-html, body {
-  height: 100vh;
-  background: #F7F7F7; /* Seasalt background as defined by style guide */
-}
+
 
 body {
+  height: 100vh;
+  background: #F7F7F7; /* Seasalt background as defined by style guide */
   padding: 0; /* Necessary zero-outs for formatting */
   margin: 0;
   font: 14px Montserrat, Helvetica, Arial, sans-serif;
 }
 
 a {
-  color: #00B7FF;
+  color: inherit;
+  text-decoration: none;
+}
+
+a:visited {
+  color: inherit;
+}
+
+a:hover {
+  font-weight: bold;
 }
 
 header {
+  display: flex;
   padding: 10px;
   max-height: 150px;
   background: #10291D; /* Dark green background as defined by style guide */
   color: #F7C64A; /* Saffron color as defined by style guide */
-  align-content: space-between;
   vertical-align: baseline;
+  justify-content: center;
+}
+
+header div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: space-between;
+  min-width: 500px;
+  max-width: 800px;
 }
 
 header img {
-  max-height: 130px;
+  max-height: 115px;
 }
 
-.navigation {
+nav {
+  font-size: 1.25rem;
+  text-align: right;
   display: inline-block;
-  vertical-align: baseline;
   padding-left: 20px;
   margin: 0;
+}
+
+nav ul {
+  list-style: none;
+}
+
+.content {
+
 }
