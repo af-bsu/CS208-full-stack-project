@@ -11,6 +11,7 @@ body {
   margin: 0;
   font: 16px Montserrat, Helvetica, Arial, sans-serif;
   justify-content: center;
+  text-justify: distribute;
 }
 
 header {
@@ -255,4 +256,20 @@ a.page-btn:visited {
 #errormessage {
   font-size: 1.5rem;
   text-align: center;
+}
+
+.italianno {
+  font-family: Italianno;
+  font-size: 6rem;
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 0;
+}
+
+.big {
+  font-weight: bold;
+  font-size: 2rem;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 2rem;
 }
