@@ -12,22 +12,22 @@ html(lang='en')
     link(href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet")
   body
     // Header with navigation
-    block header
-      header
-        div
+    header
+      div
+        a(href='/')
           img(src='images/logo/saffron.png')
-          nav
-            ul
-              li
-                a(href='/') Home
-              li
-                a(href='/menu') Menu
-              li
-                a(href='/comments') Customer Comments
-              li
-                a(href='/about') About Us
+        nav
+          ul
+            li
+              a(href='/') Home
+            li
+              a(href='/menu') Menu
+            li
+              a(href='/comments') Customer Comments
+            li
+              a(href='/about') About Us
     // Content served depending on page
-    main(class='content')
+    main
       block content
     // Footer
-    block footer
+    

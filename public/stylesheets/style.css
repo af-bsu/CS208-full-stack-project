@@ -33,11 +33,17 @@ nav {
   font-size: 1.25rem;
   text-align: right;
   margin: 0;
+  height: 100%;
 }
 
 nav ul {
+  display: flex;
+  flex-direction: column;
   list-style: none;
+  height: 100%;
   padding: 0;
+  margin: 0;
+  justify-content: space-evenly;
 }
 
 main {
@@ -59,8 +65,8 @@ a:hover {
   font-weight: bold;
 }
 
-embed {
+embed { /* Practically only used for the PDF on the menu page */
   margin-top: 25px;
-  min-height: 1000px;
+  min-height: 1040px;
   width: 100%;
 }
