@@ -24,6 +24,9 @@ pre-loaded sample comments to demonstrate the capabilities of the Comments page.
 
 ## Setup Instructions
 
+This program is best ran in a GitHub Codespace. If you are not currently using one
+for installing this program, it is recommended you switch now.
+
 MariaDB, MySQL and some sample entries will be automatically installed for you
 using this script. You only need to run this script once per Codespace.
 
@@ -131,11 +134,44 @@ that could lead to cross-site scripting (or XSS) attacks.
 
 ## Edge Cases
 
+If the Express server encounters a database connection error or fails to fetch
+or save comments for whatever reason, the backend catches the error using
+`try/catch` blocks (or error callbacks) and passes a friendly, user-facing error
+message to the Pug template instead of crashing the Node process or exposing
+the raw stack trace.
 
+Both the HTML form (with the `required` attribute) and the backend validate incoming text by calling `.trim()` on the user's submitted name and comment fields. If the
+trimmed string is empty, the server rejects the submission and displays a user-
+facing error detailing what went wrong.
+
+To prevent layout distortion and database truncation errors, I enforced a strict
+maximum character length on both the client side (with the `maxlength` attribute)
+and the server side (with trimming and HTML-escaping). Any payload exceeding the
+allowed character limit is rejected before reaching MariaDB, and the user is
+notified to shorten their inputs.
+
+To prevent duplicate comments from being inserted into the comments table when a
+user repeatedly clicks the submit button, I added client-side JavaScript that listens
+for the form's `submit` event and immediately disables the submit button and
+updates its text to `Posting ...` while the request goes through the flow.
 
 ## Challenges & Learnings
 
+Getting the main content area and the customer comment form to center cleanly without
+breaking the alignment of other content, or worse the header and footer, took several
+iterations of code. Initially, I naively applied global `text-align: center` rules,
+but this caused unintended centering in the header, footer, and even form labels. I
+solved this by isolating layout rules to specific containers and targetted properties.
 
+Setting up the `downtowndonuts` database and creating sample entries proved harder
+than needed, largely due to tables from previous instances of the Codespace carrying
+over and not getting deleted. I used the MariaDB documentation to find how to drop a
+table if it exists, so it will start fresh with sample comments each time the database
+is installed and ran in a Codespace.
 
 ## Citations
 
+[Placeholder profile picture image](https://commons.wikimedia.org/wiki/File:Portrait_Placeholder.png) - Placeholder portrait by Greasemann
+[Multiple Pug documentation pages](https://pugjs.org) - Pug templates, inheritance, iteration syntax, and code rules
+[Multiple MDN web documentation pages](https://developer.mozilla.org/en-US/) - HTML help, alignment properties, semantic structure, client-side form constraints, and CSS examples
+[Multiple MariaDB documentation pages](https://mariadb.com/docs/) - SQL table schema design, `TIMESTAMP` formatting, and `LIMIT`/`OFFSET` queries for pagination
