@@ -6,4 +6,3 @@ sudo mysql_secure_installation
 sudo mysql -u root -p < ./setup/create_table.sql
 sudo mysql -u root -p < ./setup/create_sample_comments.sql
 npm install
-npm start
