@@ -1,14 +1,28 @@
 # CS208 Full Stack Final Project - Donut Shop Application
 
 - Name: Amira Freeman
-- GitHub: [https://github.com/af-bsu](https://github.com/af-bsu)
+- GitHub: [af-bsu](https://github.com/af-bsu)
 - Term: Fall 2026
 
 ## Project Description
 
+This is my full-stack application for CS208, built with Node.js. I built a web
+application for a small donut shop named Downtown Donuts that allows users to
+learn about the menu or what others have said via comments left by customers.
+The website was designed specifically with the brand guideline "cozy and modern"
+in mind. Please read the following instructions carefully because some of
+the setup only needs to be done once.
 
+### Tech Stack
 
-## Installing the Application
+The **backend** with built with Node.js and Express to handle routing, form submissions,
+and server-side logic. This includes numerous **security** checks to prevent both
+SQL injection or cross-site scripting (XSS) attacks. The **frontend** is rendered
+dynamically using Pug templates and styled with custom CSS. The **database** itself
+uses MariaDB via `MySQL` to store and retrieve customer comments, which comes with
+pre-loaded sample comments to demonstrate the capabilities of the Comments page.
+
+## Setup Instructions
 
 MariaDB, MySQL and some sample entries will be automatically installed for you
 using this script. You only need to run this script once per Codespace.
@@ -21,7 +35,7 @@ Use the following for questions that the MariaDB installer asks:
 
 - Switch to unix_socket authentication [Y/n] n
 - Change the root password? [Y/n] Y
-  - Recommended password: 12345
+  - Recommended password: 12345 [this is strictly for demonstration purposes!]
 - Remove anonymous users? [Y/n] Y
 - Disallow root login remotely? [Y/n] Y
 - Remove test database and access to it? [Y/n] Y
@@ -36,7 +50,7 @@ with some sample entries.
 
 ### MariaDB
 
-Test to make sure the datebase is running:
+Test to make sure the database is running:
 
 ```bash
 sudo service mariadb status
@@ -59,7 +73,7 @@ Threads: 1  Questions: 90  Slow queries: 0  Opens: 33  Open tables: 26  Queries 
 
 ### MySQL
 
-Test to make sure the tables were created correctly:
+Test to make sure the database was created correctly:
 
 ```bash
 mysql -u root -p -e 'show databases;'
@@ -92,3 +106,36 @@ npm start
 
 On Codespaces, you can access the application by forwarding port 3000. Open the
 forwarded port in your browser to view the application.
+
+## Design Decisions
+
+To reflect the cozy and modern feel that was requested in the client brief,
+I chose to keep the site as minimal but also as visually pleasing as possible,
+to my ability that is. This involved using custom CSS variables throughout
+the main stylesheet and using them where appropriate, to match both the theme
+and feel that the client requested.
+
+Instead of static HTML pages, I used Pug to share reusable components and create
+content and layout templates. Components like the navigation bar and footer are
+shared across all four required webpages. To meet accessibility standards, I
+used semantic tags within these templates rather than generic div wrappers.
+
+Rather than store all the comments in memory, I connected Express to a MariaDB
+database so customer comments persists across sessions. Since a local donut
+shop will probably accrue innumerous comments over time, pagination was
+implemented to keep the comments page scannable and fast to load. In addition
+to pagination, security measures were put in place to ensure that any given
+user's input wasn't just empty, too short, or too long, the submit button
+wasn't clicked more than once, and the output didn't use any HTML characters
+that could lead to cross-site scripting (or XSS) attacks.
+
+## Edge Cases
+
+
+
+## Challenges & Learnings
+
+
+
+## Citations
+

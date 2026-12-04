@@ -3,32 +3,17 @@ var router = express.Router();
 
 /* GET home page. */
 router.get('/', function(req, res, next){
-  try {
-    res.render('index', { title: 'Downtown Donuts' });
-  } catch (error) {
-    console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
-  }
+  res.render('index', { title: 'Downtown Donuts' });
 });
 
 /* GET home page. */
 router.get('/menu', function(req, res, next){
-  try {
-    res.render('menu', { title: 'Downtown Donuts | Menu' });
-  } catch (error) {
-    console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
-  }
+  res.render('menu', { title: 'Downtown Donuts | Menu' });
 });
 
 /* GET home page. */
 router.get('/about', function(req, res, next){
-  try {
-    res.render('about', { title: 'Downtown Donuts | About Us' });
-  } catch (error) {
-    console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
-  }
+  res.render('about', { title: 'Downtown Donuts | About Us' });
 });
 
 /* GET comments page. */
@@ -42,7 +27,7 @@ router.get('/comments', function(req, res, next){
     req.db.query(sql, [limit + 1, offset], (err, results) => {
       if (err) {
         console.error('Error fetching comments:', err);
-        return res.status(500).send('Error fetching comments');
+        return res.status(500).render('error', {error: 'Unexplained error fetching comments'});
       }
 
       const hasNext = results.length > limit;
@@ -57,7 +42,7 @@ router.get('/comments', function(req, res, next){
     });
   } catch (error) {
     console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
+    return res.status(500).render('error', {error: 'Unexplained error fetching comments'});
   }
 });
 
@@ -65,7 +50,7 @@ router.post('/create', function (req, res, next) {
     const { author, comment } = req.body;
 
     if (typeof author !== 'string' || typeof comment !== 'string') {
-      return res.status(400).send('Invalid input');
+      return res.status(400).render('error', {error: 'Invalid input (could not be verified as a string).'});
     }
 
     const trimmedAuthor = author.trim();
@@ -93,7 +78,7 @@ router.post('/create', function (req, res, next) {
       req.db.query('INSERT INTO comments (author, comment) VALUES (?, ?);', [sanitizedAuthor, sanitizedComment], (err, results) => {
         if (err) {
           console.error('Error adding comment:', err);
-          return res.status(500).send('Error adding comment');
+          return res.status(500).render('error', {error: 'Unexplained error adding comment'});
         }
         console.log('Comment added successfully:', results);
         // Redirect to the home page after adding
@@ -101,7 +86,7 @@ router.post('/create', function (req, res, next) {
       });
     } catch (error) {
       console.error('Error adding comment:', error);
-      res.status(500).send('Error adding comment');
+      return res.status(500).render('error', {error: 'Unexplained error adding comment'});
     }
 });
 
