@@ -217,7 +217,7 @@ textarea {
   color: var(--saffron);
   text-decoration: none;
   border: 1px solid var(--dark-green);
-  border-radius: 0;
+  border-radius: 6px;
   font-size: 0.9rem;
 }
 
@@ -260,7 +260,7 @@ a.page-btn:visited {
 
 .italianno {
   font-family: Italianno;
-  font-size: 6rem;
+  font-size: 5rem;
   text-align: center;
   margin-top: 2rem;
   margin-bottom: 0;
@@ -272,4 +272,25 @@ a.page-btn:visited {
   text-align: center;
   margin-top: 0;
   margin-bottom: 2rem;
+}
+
+#homenav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+#homenav button {
+  font-family: Montserrat;
+  font-size: 1rem;
+  border: 1px solid var(--dark-green);
+  border-radius: 6px;
+  padding: 0.75rem;
+  background-color: var(--dark-green);
+  color: var(--saffron);
+}
+
+#homenav button:hover {
+  opacity: 0.9;
+  cursor: pointer;
 }
