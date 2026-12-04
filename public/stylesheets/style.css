@@ -176,6 +176,11 @@ textarea {
   opacity: 0.9;
 }
 
+#submitbtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .comment-box {
   display: flex;
   align-items: center;

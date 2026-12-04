@@ -1,8 +1,9 @@
 extends layout
 
 block content
+  script(src='/javascripts/comments.js' defer)
   p #[strong Leave us a comment!] We love seeing what our Downtown community has to say about our service, and love improving upon criticism even more. Of course, that may not outweigh our love for donuts!
-  form(action='/create' method='POST')
+  form(action='/create' method='POST' id='form')
     fieldset
       legend Create a new comment
       .formgroup
